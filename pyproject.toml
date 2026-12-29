@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/monte_carlo_simulator"]
+
+[project]
+name = "monte-carlo-simulator"
+version = "0.1.0"
+description = "Modular Python library and Streamlit + Plotly dashboard for vectorized Monte Carlo asset-path simulation (GBM, Historical Bootstrapping, Student-t) with built-in educational explanations."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "Agra Yuda", email = "hub.agrayuda@gmail.com" },
+]
+dependencies = [
+    "numpy",
+    "pandas",
+    "plotly",
+    "scipy",
+    "streamlit",
+    "yfinance",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit",
+    "pyright",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pyright]
+pythonVersion = "3.12"
+include = ["src", "tests"]
+typeCheckingMode = "standard"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=monte_carlo_simulator --cov-report=term-missing"
+
+[tool.coverage.run]
+omit = ["src/monte_carlo_simulator/app.py"]
